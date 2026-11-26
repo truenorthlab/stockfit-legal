@@ -8,6 +8,7 @@ function pick(lang) {
   });
 }
 
-// 기본은 일본어. 기기 언어가 실려 있으면 그쪽을 먼저 보여준다.
-const preferred = (navigator.language || "ja").slice(0, 2);
+// 앱이 고른 언어(`?lang=ko`)가 먼저, 없으면 기기 언어, 그것도 없으면 일본어.
+const asked = new URLSearchParams(location.search).get("lang");
+const preferred = asked || (navigator.language || "ja").slice(0, 2);
 pick(LABELS[preferred] ? preferred : "ja");
